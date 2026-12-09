@@ -19,25 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
---------------------------------------------------------------------------------
-Third-Party Adaptation Notice (Apache License 2.0):
-
-The finite-block modules LpBlockMultipliers.lean, LpBlockSlots.lean,
-LpBlockAlgebra.lean, LpBlockConstruction.lean, LpBlockSplit.lean, and
-LpBlockStep.lean adapt modules from Anthropic's isp-hilbert-spaces
-(anthropics/formal-math @ 6bb031d7ecd6f25331359cd20e5d4333f389da9b), which is
-Copyright (c) 2026 Anthropic, PBC and licensed under the Apache License, Version
-2.0. See NOTICE for the full Apache 2.0 license and upstream attribution.
-The references in NOTICE to paper.pdf and paper.tex describe Anthropic's
-upstream publication.
-
---------------------------------------------------------------------------------
-Manuscript License (CC BY 4.0)
-
-Copyright (c) 2026 Alex Chengyu Li
-
-The manuscript (Operators-Without-Invariant-Subspaces-on-Atomless-Lp.pdf,
-paper.tex, and references.bib) is licensed under the Creative Commons
-Attribution 4.0 International license:
-https://creativecommons.org/licenses/by/4.0/
