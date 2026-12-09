@@ -1,0 +1,375 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\title[Peaks of Powered Binomial-Sum Ratios]{Peaks and Gaussian Limits for Powered Binomial-Sum Ratios}
+\author{Alex Chengyu Li}
+\date{September 2026}
+\hypersetup{pdftitle={Peaks and Gaussian Limits for Powered Binomial-Sum Ratios},pdfauthor={Alex Chengyu Li}}
+\begin{document}
+\begin{abstract}
+We determine the asymptotic maximum of the ratio between a truncated powered binomial sum and the corresponding full sum in a shorter row. This proves the maximum-value conjecture of Byun and Poznanovi\'c for every fixed positive integer power and positive weight, and extends it to all positive real powers. Every maximizing index lies within one half, up to an error of order $n^{-1}$, of an explicitly shifted linear function of the row length. We also determine the first lattice correction to the maximum. After normalization, the entire sequence satisfies a uniform local Gaussian limit, with convergence of all fixed absolute centered moments and an explicit constant correction to the mean. For the square power, we prove strict log-concavity for every positive weight and every row length. The asymptotic proof combines a geometric endpoint estimate, a Gaussian denominator estimate and global entropy localization.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For fixed real numbers $\ell,a>0$ and an integer $n\ge0$, consider the sequence indexed by integers $r$:
+\begin{equation}\label{eq:definition}
+ G_n(r)=\frac{\displaystyle\sum_{i=0}^{r}\binom ni^{\ell}a^{\ell i}}
+ {\displaystyle\sum_{i=0}^{r}\binom ri^{\ell}a^{\ell i}},
+ \qquad 0\le r\le n.
+\end{equation}
+Both the upper limit and the binomial row in the denominator are $r$. All terms are positive. The endpoints satisfy $G_n(0)=G_n(n)=1$, while the intervening values can grow exponentially with $n$.
+
+For example, at $\ell=2$, $a=1$ and $n=5$, the sequence is
+\begin{equation}\label{eq:example}
+ (G_5(0),\ldots,G_5(5))=(1,13,21,113/10,251/70,1).
+\end{equation}
+The largest value is $21$, attained at $r=2$. Our main question is how this maximizing choice and its value behave as the row length grows, while the weight and power stay fixed.
+
+A positive sequence $(x_r)$ is log-concave if $x_r^2\ge x_{r-1}x_{r+1}$ at every interior index; reversing this inequality defines log-convexity. A sequence is unimodal if it first weakly increases and then weakly decreases.
+
+Byun and Poznanovi\'c introduced this family for positive integer $\ell$ and conjectured its unimodality, eventual log-concavity, peak location and asymptotic maximum \cite{BP2026}. They proved their assertions when $\ell=2$ and $a=1$, where the denominator reduces to $\binom{2r}{r}$. The case $\ell=1$ belongs to their earlier work on weighted binomial sums, which also studies the distribution obtained by normalizing the sequence \cite{BP2024}.
+
+Here we prove the maximum-value assertion, Conjecture~1.1(d) of \cite{BP2026}, for its full parameter range. We also give a shifted integer-scale localization of every maximum, its first lattice correction, and Gaussian limits for the normalized sequence. The argument applies to any fixed positive real power. Our estimates concern large $n$; the remaining finite-size shape and uniqueness assertions are separate questions.
+
+The denominator has a classical Gaussian asymptotic. More generally, Abel, Gawronski and Neuschel studied full binomial-power polynomials, including their asymptotics for positive arguments \cite{AGN2013}. At the maximum of \eqref{eq:definition}, however, the numerator is cut off strictly before the largest term of its own row. It is therefore governed by a geometric endpoint sum. Combining these different scales gives the conjectured constant. A global entropy bound is needed to show that this local calculation occurs at the actual maximum, without assuming unimodality.
+
+Throughout, $\ell$ and $a$ are fixed. Constants in $O(\cdot)$ may depend on them and on any specified compact interval, but not on the integer index. Set
+\begin{equation}\label{eq:parameters}
+ \rho=\frac{a}{1+2a},\qquad
+ B=\frac{1+2a}{1+a},\qquad
+ \sigma^2=\frac{\rho(1-\rho)}{\ell},\qquad
+ D=(1+a)^\ell-1.
+\end{equation}
+Here $\rho n$ is the leading location of the peak and $\sigma\sqrt n$ is its width. Define also
+\begin{equation}\label{eq:peakconstants}
+ \begin{split}
+ C&=\frac{\sqrt\ell}{\sqrt{2\pi}}
+ \frac{a^{(\ell-2)/2}(1+a)^{1-\ell/2}(1+2a)^{(\ell+1)/2}}{D},\\
+ \delta&=\frac{\rho}{2}-\frac{1-\rho}{2\ell}+\frac1D,
+ \qquad
+ \mu=\frac{\rho(\ell-1)}{2\ell}+\frac1D.
+ \end{split}
+\end{equation}
+
+\begin{theorem}\label{thm:maximum}
+Let $M_n=\max_{0\le r\le n}G_n(r)$. Then
+\begin{equation}\label{eq:maximum}
+ M_n=\frac{C}{\sqrt n}B^{\ell n}\bigl(1+O(n^{-1})\bigr).
+\end{equation}
+Every maximizing integer $r_n$ satisfies
+\begin{equation}\label{eq:location}
+ |r_n-\rho n-\delta|\le\frac12+O(n^{-1}).
+\end{equation}
+In particular, the right side of \eqref{eq:maximum} is asymptotic to
+\begin{equation}\label{eq:sourceconstant}
+ \frac{\sqrt\ell}{\sqrt{2\pi n}}
+ \frac{\sqrt{1+2a}(1+a)a^{(\ell-2)/2}}{(1+a)^\ell-1}
+ \left(\frac{1+2a}{1+a}\right)^{\ell(n+1/2)}.
+\end{equation}
+\end{theorem}
+
+Expression \eqref{eq:sourceconstant} is precisely the conjectured maximum. The shift in \eqref{eq:location} is relevant even though it does not affect the leading value. For example, when $\ell=2$ and $a=1$, one has $\rho=1/3$, $\delta=1/3$ and $\sigma^2=1/9$, consistent with the source's exact peak $\lfloor(n+2)/3\rfloor$. Near a half-integer, \eqref{eq:location} permits two adjacent choices and does not assert a tie-breaking rule.
+
+\begin{theorem}\label{thm:distribution}
+Put $T_n=\sum_{r=0}^n G_n(r)$, and let $R_n$ be the integer-valued random variable with $\Prob(R_n=r)=G_n(r)/T_n$. Then
+\begin{equation}\label{eq:total}
+ T_n\sim C\sqrt{2\pi\sigma^2}\,B^{\ell n}.
+\end{equation}
+Writing $\varphi_\sigma(z)=(2\pi\sigma^2)^{-1/2}\exp(-z^2/(2\sigma^2))$, we have
+\begin{equation}\label{eq:localclt}
+ \sup_{r\in\mathbb Z}\left|
+ \sqrt n\,\Prob(R_n=r)-
+ \varphi_\sigma\!\left(\frac{r-\rho n}{\sqrt n}\right)\right|\longrightarrow0,
+\end{equation}
+where the probability is zero outside $0\le r\le n$. Moreover,
+\begin{equation}\label{eq:moments}
+ \E\left|\frac{R_n-\rho n}{\sqrt n}\right|^q
+ \longrightarrow\int_{\mathbb R}|z|^q\varphi_\sigma(z)\,dz
+ \quad\text{for every fixed }q>0,
+\end{equation}
+and
+\begin{equation}\label{eq:mean}
+ \E R_n=\rho n+\mu+o(1),\qquad
+ \operatorname{Var}(R_n)\sim\sigma^2 n.
+\end{equation}
+\end{theorem}
+
+The proof also gives a first correction to \eqref{eq:maximum}, in which the distance from $\rho n+\delta$ to the integer lattice is visible; see Corollary~\ref{cor:lattice}. Section~\ref{sec:estimates} develops the two local estimates, Section~\ref{sec:peaks} controls the maximum, and Section~\ref{sec:distribution} proves the distributional assertions. Finally, Section~\ref{sec:squares} proves strict log-concavity for $\ell=2$ and every $a>0$, without a large-$n$ restriction.
+
+\section{Full sums and endpoint sums}\label{sec:estimates}
+
+We first record the denominator estimate with a remainder strong enough to compare adjacent values later. For $p\in(0,1)$ write $v=p(1-p)$ and
+\begin{equation}\label{eq:kappa}
+ K_{\ell,p}=\frac12+
+ \frac{\ell(1-10v)-(1+2v)/\ell}{24v}.
+\end{equation}
+
+\begin{lemma}\label{lem:fullsum}
+For fixed $\ell>0$ and $p\in(0,1)$,
+\begin{equation}\label{eq:fullsum}
+ \sum_{i=0}^N\left[\binom Ni p^i(1-p)^{N-i}\right]^\ell
+ =\frac{(2\pi Nv)^{-(\ell-1)/2}}{\sqrt\ell}
+ \left(1+\frac{K_{\ell,p}}N+O(N^{-2})\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $y=(i-Np)/\sqrt N$ and $w=1-2p$. Stirling's expansion, followed by Taylor expansion at $p$, gives in the range $|y|\le N^{1/30}$
+\begin{equation}\label{eq:logbinomial}
+ \begin{split}
+ \log\!\left[\binom Ni p^i(1-p)^{N-i}\right]
+ ={}&-\tfrac12\log(2\pi Nv)-\frac{y^2}{2v}
+       +\frac{P(y)}{\sqrt N}+\frac{Q(y)}N\\
+    &+\frac{U(y)}{N^{3/2}}+O\!\left(\frac{1+|y|^6}{N^2}\right),
+ \end{split}
+\end{equation}
+where $U$ is an odd polynomial, whose coefficients will not be needed, and
+\begin{equation}\label{eq:pq}
+ \begin{split}
+ P(y)&=w\left(\frac{y^3}{6v^2}-\frac{y}{2v}\right),\\
+ Q(y)&=-\frac{(1-3v)y^4}{12v^3}
+          +\frac{(1-2v)y^2}{4v^2}+\frac{1-1/v}{12}.
+ \end{split}
+\end{equation}
+To justify the remainder, the factorial arguments in this range are bounded below by a positive multiple of $N$. The entropy term is expanded through degree five, the logarithmic prefactor through degree three, and the $1/(12N)$ Stirling term through degree one. Their next derivatives are uniformly bounded near $p$. The terms of order $N^{-3/2}$ are odd; the next errors have the bound displayed in \eqref{eq:logbinomial}.
+
+After multiplying the logarithm by $\ell$ and exponentiating, factor out $(2\pi Nv)^{-\ell/2}$. The remaining bracket multiplying $\exp(-\ell y^2/(2v))$ is
+\begin{equation}\label{eq:raised}
+ 1+\frac{\ell P(y)}{\sqrt N}
+ +\frac{\ell Q(y)+\ell^2P(y)^2/2}{N}
+ +\frac{V(y)}{N^{3/2}},
+\end{equation}
+up to an error bounded, after multiplication by the Gaussian, by
+$C_1N^{-2}(1+|y|^{12})\exp(-c_1y^2)$. Here $V$ is again odd. This follows from Taylor's formula for the exponential; on the chosen range its nonconstant exponent tends uniformly to zero.
+
+We use the following elementary Gaussian summation fact. If $P_0$ is a fixed polynomial and $c>0$, the sum of $P_0(y)e^{-cy^2}$ over any translate of a lattice of mesh $N^{-1/2}$, multiplied by that mesh, differs from its integral by $O(N^{-A})$ for every fixed $A>0$, uniformly in the translate. Indeed, periodize $P_0(y)e^{-cy^2}$ over the lattice. Its Fourier coefficients are the Fourier transform evaluated at the reciprocal lattice points. The transform is a polynomial times a Gaussian, as follows by differentiating the Gaussian integral. All nonzero coefficients are bounded by a polynomial in $N$ times $e^{-c_2N}$, and their absolutely convergent sum has the asserted bound. In particular the odd-polynomial sums have negligible integral and lattice error.
+
+The omitted terms outside $|y|\le N^{1/30}$ are negligible as well. On a fixed neighborhood of $p$, Stirling's bounds and the strict quadratic minimum of
+$t\log(t/p)+(1-t)\log((1-t)/(1-p))$ give a bound
+$C_2N^{-1/2}e^{-c_3y^2}$ for the binomial probability. Outside that neighborhood, the bound $\binom Ni\le e^{Nh(i/N)}$, with $h(t)=-t\log t-(1-t)\log(1-t)$, gives exponential decay in $N$. Raising either bound to fixed positive $\ell$ and summing preserves negligibility relative to any power of $N$.
+
+Thus one may integrate \eqref{eq:raised} term by term, with relative error $O(N^{-2})$. If $Y$ is centered Gaussian with variance $v/\ell$, the first correction is
+\begin{equation}\label{eq:kappamoments}
+ \ell\E Q(Y)+\frac{\ell^2}{2}\E P(Y)^2
+ =\frac12+\frac{\ell(1-10v)-(1+2v)/\ell}{24v}.
+\end{equation}
+This identity follows on substituting $\E Y^2=v/\ell$, $\E Y^4=3v^2/\ell^2$ and $\E Y^6=15v^3/\ell^3$ in \eqref{eq:pq}. The leading Gaussian integral is $\sqrt{2\pi v/\ell}$. Combining it with the mesh and the factor $(2\pi Nv)^{-\ell/2}$ proves \eqref{eq:fullsum}.
+\end{proof}
+
+For the numerator, put $b_{n,i}=\binom ni a^i$, and let
+\begin{equation}\label{eq:qdef}
+ q(t)=\left(\frac{t}{a(1-t)}\right)^\ell,
+ \qquad
+ E_1(t)=-\ell\frac{q(t)^2/t+q(t)/(1-t)}{(1-q(t))^2}.
+\end{equation}
+
+\begin{lemma}\label{lem:endpoint}
+Let $I$ be a compact subinterval of $(0,a/(1+a))$. Uniformly for integers $r$ with $t=r/n\in I$,
+\begin{equation}\label{eq:endpoint}
+ \sum_{i=0}^r b_{n,i}^{\ell}
+ =\frac{b_{n,r}^{\ell}}{1-q(t)}
+ \left(1+\frac{E_1(t)}n+O(n^{-2})\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $0\le j\le r$, the exact backwards ratio is
+\begin{equation}\label{eq:backwards}
+ \frac{b_{n,r-j}}{b_{n,r}}
+ =a^{-j}\prod_{h=0}^{j-1}\frac{r-h}{n-r+h+1}.
+\end{equation}
+Its $\ell$th power is at most $q(t)^j$, and $q(t)\le q_0<1$ on $I$. For $j\le L\log n$, expanding the logarithm of the product gives
+\begin{equation}\label{eq:backwardsexp}
+ \left(\frac{b_{n,r-j}}{b_{n,r}}\right)^\ell
+ =q(t)^j\left[1-\frac{\ell}{2n}
+ \left(\frac{j(j-1)}t+\frac{j(j+1)}{1-t}\right)
+ +O\!\left(\frac{(1+j)^4}{n^2}\right)\right].
+\end{equation}
+The constants are uniform on $I$. Choose fixed $L$ large enough that the tails of the geometric sum and its first four moments beyond $L\log n$ are $O(n^{-3})$. Summing the error in \eqref{eq:backwardsexp} gives $O(n^{-2})$, since $\sum_j(1+j)^4q_0^j$ is finite. The identities
+\begin{equation}\label{eq:geometricmoments}
+ \sum_{j\ge0}q^j=\frac1{1-q},\qquad
+ \sum_{j\ge0}j(j-1)q^j=\frac{2q^2}{(1-q)^3},\qquad
+ \sum_{j\ge0}j(j+1)q^j=\frac{2q}{(1-q)^3}
+\end{equation}
+then give \eqref{eq:endpoint} and its stated correction.
+\end{proof}
+
+From now on let $p=a/(1+a)$ and $v=p(1-p)$. On $0<t<p$ define
+\begin{equation}\label{eq:fah}
+ \begin{split}
+ f(t)&=h(t)+t\log\frac{a}{1+a},\\
+ A(t)&=\frac{\sqrt\ell}{\sqrt{2\pi}}
+       \frac{v^{(\ell-1)/2}}{\sqrt t(1-t)^{\ell/2}(1-q(t))},\\
+ H(t)&=\frac{\ell}{12}\left(1-\frac1{t(1-t)}\right)
+             +E_1(t)-\frac{K_{\ell,p}}t.
+ \end{split}
+\end{equation}
+These functions are smooth and $A$ is positive. Lemma~\ref{lem:fullsum}, applied to row $r$, says that the denominator of \eqref{eq:definition} is
+\begin{equation}\label{eq:denominator}
+ (1+a)^{\ell r}(2\pi rv)^{-(\ell-1)/2}\ell^{-1/2}
+ (1+K_{\ell,p}/r+O(r^{-2})).
+\end{equation}
+Using also Lemma~\ref{lem:endpoint} and Stirling's expansion in row $n$ gives
+\begin{equation}\label{eq:master}
+ G_n(r)=\frac{A(t)}{\sqrt n}\,e^{\ell n f(t)}
+ \left(1+\frac{H(t)}n+O(n^{-2})\right),\qquad t=r/n,
+\end{equation}
+uniformly on every compact subinterval of $(0,p)$. The numerator's Stirling correction is $\ell(1-1/[t(1-t)])/(12n)$, which explains the first term of $H$.
+
+\section{The global maximum and the lattice correction}\label{sec:peaks}
+
+We first justify using \eqref{eq:master} at a global maximum. Extend $h$ continuously to $[0,1]$, and set
+\begin{equation}\label{eq:rate}
+ J(t)=\max_{0\le u\le t}\{h(u)+u\log a\}-t\log(1+a).
+\end{equation}
+For every $r$ the numerator of \eqref{eq:definition} is at most
+$(n+1)e^{\ell n\max_{u\le r/n}(h(u)+u\log a)}$.
+The largest of the $r+1$ terms $\binom ri a^i$ is at least $(1+a)^r/(r+1)$, so the denominator is at least $((1+a)^r/(r+1))^\ell$. Hence
+\begin{equation}\label{eq:globalbound}
+ G_n(r)\le(n+1)(r+1)^\ell e^{\ell nJ(r/n)}.
+\end{equation}
+The function $h(u)+u\log a$ increases until $u=p$. Thus $J=f$ on $[0,p]$, whereas $J(t)=(1-t)\log(1+a)$ on $[p,1]$. On the first interval,
+\begin{equation}\label{eq:derivatives}
+ f'(t)=\log\frac{a(1-t)}{(1+a)t},\qquad
+ f''(t)=-\frac1{t(1-t)}.
+\end{equation}
+It follows that $J$ has a unique global maximum at $\rho$, with $J(\rho)=\log B$. Indeed, $0<\rho<p$, $f'(\rho)=0$, and $J$ strictly decreases on $[p,1]$.
+
+At an integer nearest $\rho n$, \eqref{eq:master} gives
+$G_n(r)\sim A(\rho)n^{-1/2}B^{\ell n}$. Comparing with \eqref{eq:globalbound}, continuity and the strict maximum of $J$ show that every maximizing sequence satisfies $r_n/n\to\rho$. More precisely, the contribution from any fixed closed subset of $[0,1]$ not containing $\rho$ is bounded by a polynomial in $n$ times $B^{\ell n}e^{-c n}$ for some $c>0$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:maximum}]
+Write $g=\log A$. Subtracting two logarithms in \eqref{eq:master} and retaining its uniform remainder gives
+\begin{equation}\label{eq:adjacent}
+ \log\frac{G_n(r+1)}{G_n(r)}
+ =\ell f'(t)+\frac{\ell f''(t)/2+g'(t)}n+O(n^{-2})
+\end{equation}
+on a fixed compact neighborhood of $\rho$. The difference
+$(H(t+1/n)-H(t))/n$ is $O(n^{-2})$ because $H$ is smooth; the two separate remainder terms are each $O(n^{-2})$.
+
+For a maximizing $r_n$, the forward ratio is at most one and the backward ratio is at least one. The preceding localization makes both comparisons interior for all large $n$. Applying \eqref{eq:adjacent} at $r_n$ and $r_n-1$ first gives $f'(r_n/n)=O(n^{-1})$. Since $f''$ stays bounded away from zero there, $s_n=r_n-\rho n$ is bounded. Expanding once more yields
+\begin{equation}\label{eq:localratio}
+ \log\frac{G_n(r+1)}{G_n(r)}
+ =-\frac{s+1/2-\sigma^2g'(\rho)}{\sigma^2n}+O(n^{-2}),
+ \qquad r=\rho n+s,\quad s=O(1).
+\end{equation}
+Now
+\begin{equation}\label{eq:gprime}
+ g'(t)=-\frac1{2t}+\frac\ell{2(1-t)}
+       +\frac{\ell q(t)}{(1-q(t))t(1-t)}.
+\end{equation}
+Using $q(\rho)=(1+a)^{-\ell}$ shows that $\sigma^2g'(\rho)=\delta$. The two signs in \eqref{eq:localratio} therefore give \eqref{eq:location}. Finally, \eqref{eq:master} at a bounded $s_n$ gives \eqref{eq:maximum}, since $A(\rho)=C$ and $f(\rho)=\log B$. Rearranging the powers in $C$ gives \eqref{eq:sourceconstant}.
+\end{proof}
+
+\begin{corollary}\label{cor:lattice}
+Let $d_n=\operatorname{dist}(\rho n+\delta,\mathbb Z)$. Then
+\begin{equation}\label{eq:lattice}
+ M_n=\frac{C}{\sqrt n}B^{\ell n}
+ \left[1+\frac1n\left(H(\rho)+\frac{\delta^2-d_n^2}{2\sigma^2}\right)
+       +O(n^{-2})\right].
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+For bounded $s=r-\rho n$, expansion of \eqref{eq:master} gives the relative coefficient
+$H(\rho)+g'(\rho)s-s^2/(2\sigma^2)$ at order $n^{-1}$. Completing the square rewrites it as
+$H(\rho)+(\delta^2-(s-\delta)^2)/(2\sigma^2)$.
+All global maxima have bounded $s$ by Theorem~\ref{thm:maximum}; an integer nearest $\rho n+\delta$ also has bounded $s$ and lies in $[0,n]$ for all large $n$. The error is uniform for these indices. Bounding the quadratic above by its integer maximum and evaluating at a nearest integer proves \eqref{eq:lattice}, including the half-integer case.
+\end{proof}
+
+For integer $\ell,a\ge1$, the location assertion in the source's Conjecture~1.1(c) follows for all sufficiently large $n$, without its uniqueness assertion. Indeed, $0<\delta\le5/6$: for $\ell=1$ this follows from $\delta=1/a-1/(2+4a)$, a decreasing function on $a\ge1$; for $\ell\ge2$, use $\rho\ge1/3$ for the lower bound and $\delta<1/4+1/3$ for the upper bound. Put $c=(a+2)/(2a+1)\in(1/2,1]$. An integer below $\lfloor\rho n+c\rfloor-1$ is at most $\rho n-1$, and an integer above $\lfloor\rho n+c\rfloor+1$ is greater than $\rho n+3/2$. Both possibilities are excluded by \eqref{eq:location} for large $n$.
+
+\section{The Gaussian profile and normalized sequence}\label{sec:distribution}
+
+Choose a compact interval $I\subset(0,p)$ with $\rho$ in its interior. By shrinking it if necessary, \eqref{eq:derivatives} gives
+$f(t)\le\log B-c(t-\rho)^2$ on $I$, for some $c>0$. Since $A$ is bounded there, \eqref{eq:master} implies
+\begin{equation}\label{eq:gaussbound}
+ G_n(r)\le C_3 n^{-1/2}B^{\ell n}
+ \exp\!\left(-c_4\frac{(r-\rho n)^2}{n}\right),\qquad r/n\in I.
+\end{equation}
+Outside $I$, the global entropy bound gives a polynomial factor times $B^{\ell n}e^{-c_5n}$. These bounds justify both the passage from local limits to sums and the moment calculations below.
+
+\begin{proof}[Proof of Theorem~\ref{thm:distribution}]
+Put $z=(r-\rho n)/\sqrt n$. Taylor expansion of \eqref{eq:master} gives, uniformly for $z$ in bounded intervals,
+\begin{equation}\label{eq:profile}
+ \frac{\sqrt n\,G_n(r)}{B^{\ell n}}
+ \longrightarrow C e^{-z^2/(2\sigma^2)}.
+\end{equation}
+The mesh in $z$ is $n^{-1/2}$. Summing \eqref{eq:profile}, using \eqref{eq:gaussbound} for the tails and the exponential bound outside $I$, proves \eqref{eq:total}. Division then gives \eqref{eq:localclt} on bounded $z$-intervals. The same bounds make both sides uniformly small for large $|z|$, proving the supremum assertion on all integers. They also dominate every fixed power of $|z|$ by an integrable polynomial times a Gaussian; this proves \eqref{eq:moments} and convergence in distribution to the centered normal law with variance $\sigma^2$.
+
+To obtain the constant correction to the mean, retain one additional term. For $|z|\le n^{1/30}$,
+\begin{equation}\label{eq:oddcorrection}
+ \frac{\sqrt n\,G_n(r)}{CB^{\ell n}}
+ =e^{-z^2/(2\sigma^2)}
+ \left[1+\frac{g'(\rho)z+\ell f'''(\rho)z^3/6}{\sqrt n}\right]
+ +\mathcal R_n(z),
+\end{equation}
+where $|\mathcal R_n(z)|\le C_4n^{-1}(1+|z|^6)e^{-c_6z^2}$. This bound follows directly by Taylor expansion of the smooth factors in \eqref{eq:master}; the quartic exponent error and the square of the cubic term have degree at most six. Outside this range, \eqref{eq:gaussbound} and the exponential bound make the sums negligible to any fixed polynomial order.
+
+The leading odd first moment is zero up to negligible lattice error, by the Gaussian summation argument in Lemma~\ref{lem:fullsum}. The odd correction in the normalization also has negligible sum. Consequently \eqref{eq:oddcorrection}, multiplied by $z$ and summed with mesh $n^{-1/2}$, gives
+\begin{equation}\label{eq:meanshiftcalculation}
+ \E R_n-\rho n
+ =\sigma^2g'(\rho)+\frac{\ell f'''(\rho)\sigma^4}{2}+o(1).
+\end{equation}
+The weighted remainder contributes $O(n^{-1/2})$ after this mean rescaling, because its Gaussian envelope is integrable. Since
+$f'''(\rho)=(1-2\rho)/[\rho^2(1-\rho)^2]$, the right side of \eqref{eq:meanshiftcalculation} is
+$\delta+(1-2\rho)/(2\ell)=\mu$. Finally \eqref{eq:moments} for $q=2$, together with the mean estimate, gives the variance assertion.
+\end{proof}
+
+When $\ell=1$, the constants reduce to $C\sqrt{2\pi\sigma^2}=(1+a)/a$ and $\mu=1/a$, agreeing with the earlier weighted-binomial distribution \cite{BP2024}. For general $\ell$, the factor $\sigma^2=\rho(1-\rho)/\ell$ describes the narrowing of the peak. The results above require fixed parameters: a weight or power varying with $n$ can move the endpoint toward a different asymptotic regime. Global finite-size shape properties also require estimates outside the compact interval used for the peak. Those questions are not settled by the local Gaussian limit.
+
+\section{Strict log-concavity for the square power}\label{sec:squares}
+
+A positive sequence $(x_r)$ is strictly log-concave if $x_r^2>x_{r-1}x_{r+1}$ at every interior index. Equivalently, its successive ratios strictly decrease. This implies unimodality, with at most two adjacent maximizing indices.
+
+\begin{theorem}\label{thm:squarelc}
+For $\ell=2$, every $a>0$ and every integer $n\ge2$, the sequence $(G_n(r))_{r=0}^n$ is strictly log-concave.
+\end{theorem}
+
+The denominator's log-convexity is classical: Chen, Tang, Wang and Yang proved the stronger coefficientwise log-convexity of the square-binomial polynomials \cite{CTWY2010}. Here an elementary integral gives the needed scalar inequality directly. Combining it with the partial-sum argument used by Byun and Poznanovi\'c \cite{BP2024} proves the assertion for all positive weights.
+
+\begin{proof}
+Let $u_i=\binom ni^2a^{2i}$ and $S_r=\sum_{i=0}^ru_i$. The ratios $u_{i+1}/u_i=a^2((n-i)/(i+1))^2$ decrease, so $u_{i+1}u_r\ge u_i u_{r+1}$ for $0\le i<r<n$. Summing gives
+\begin{equation}\label{eq:prefixlc}
+ S_ru_r>S_{r-1}u_{r+1},\qquad
+ S_r^2-S_{r-1}S_{r+1}=S_ru_r-S_{r-1}u_{r+1}>0.
+\end{equation}
+The first inequality is strict because $u_0u_r>0$ is the additional term on its left.
+
+For the denominator $D_r^{(2)}=\sum_{i=0}^r\binom ri^2a^{2i}$, expansion and integration of the exponentials give
+\begin{equation}\label{eq:momentintegral}
+ D_r^{(2)}=\frac1{2\pi}\int_0^{2\pi}
+ (1+ae^{i t})^r(1+ae^{-i t})^r\,d t
+ =\frac1{2\pi}\int_0^{2\pi}(1+a^2+2a\cos t)^r\,d t.
+\end{equation}
+The integrand base is nonnegative, since its minimum is $(1-a)^2$. Cauchy--Schwarz therefore gives $(D_r^{(2)})^2\le D_{r-1}^{(2)}D_{r+1}^{(2)}$ for $r\ge1$. Dividing the strict inequality for $S_r$ by this log-convex denominator inequality proves $G_n(r)^2>G_n(r-1)G_n(r+1)$ for $1\le r<n$.
+\end{proof}
+
+Thus the unimodality and eventual log-concavity assertions in parts (a) and (b) of the source conjecture hold for $\ell=2$ at every positive weight, with log-concavity in fact holding at every row length. The moment representation \eqref{eq:momentintegral} uses the square power; it does not give the same conclusion for arbitrary powers.
+
+Two adjacent maxima can occur at a positive real weight. For $n=5$ and $\ell=2$, direct simplification of \eqref{eq:definition} gives
+\begin{equation}\label{eq:tie}
+ G_5(1)-G_5(2)=
+ \frac{3a^2(1-8a^2-25a^4)}{(1+a^2)(1+4a^2+a^4)}.
+\end{equation}
+At $a^2=(\sqrt{41}-4)/25$, these two values agree. Since $G_5(1)>G_5(0)=1$ and the successive ratios strictly decrease by Theorem~\ref{thm:squarelc}, the maximum is attained exactly at $r=1,2$. This example concerns real weights; the source's uniqueness assertion in part (c) is restricted to integer weights.
+
+\section*{Verification status}
+This version presents complete mathematical proofs. These proofs have not yet been formalized in a proof assistant. Formal verification is planned; under the author's verification standard, this version is archived as a dated preprint, with active promotion of its results deferred until formal verification is complete.
+
+\section*{AI-assisted research}
+During the preparation of this work, the author used an author-developed local implementation of the Proof Engine infrastructure (development version 2.0) for AI-assisted research. The project-level research framework is described in \emph{Proof Engine 2.0} \cite{LiProofEngineTwo2026}. See also \emph{Proof Engine Infrastructure} (1.0) \cite{LiProofEngine2026} for the complementary proof-development framework. The implementation uses replaceable AI-agent and execution-harness components; the present work used OpenAI Codex as its AI-agent component. The author is responsible for the definitions, statements, proofs, citations, code, and exposition.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
